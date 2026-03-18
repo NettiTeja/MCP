@@ -1,0 +1,92 @@
+MCP Client-Server
+---------------------- 
+
+Overview:
+This project demonstrates how to build an AI agent using LangChain + MCP (Model Context Protocol) that can:
+- Connect to multiple MCP servers
+- Use tools exposed by those servers
+- Execute tasks like database operations, calculations, and weather lookup
+
+----------------------------------------
+SETUP INSTRUCTIONS
+----------------------------------------
+
+1. Install Dependencies
+
+Make sure you have Python 3.10+ installed.
+
+    create virtual environment:
+    cmd : py -m venv venv
+
+    activate virtual environment:
+    cmd: venv\scripts\activate
+
+    install Dependencies by using below command
+    cmd: pip install -r requirements.txt
+
+----------------------------------------
+2. Configure API Keys in .env file
+
+add your API keys in .env file:
+
+For OpenAI:
+OPENAI_API_KEY="your-openai-key"
+
+For Google:
+GOOGLE_API_KEY="your-google-key"
+
+For Groq :
+GROQ_API_KEY="your-groq-key"
+
+
+----------------------------------------
+3. Run MCP Server
+
+Start the server:
+
+cmd: python server.py
+
+This will:
+- Launch an MCP server at http://127.0.0.1:8000/sse
+- Initialize SQLite database (queries.db)
+- Register tools like:
+  - get_weather
+  - calculator
+  - user CRUD operations
+
+----------------------------------------
+4. Run Client
+
+In a new terminal:
+
+cmd: python lang_mcp_client.py
+
+You will see:
+Ask a question:
+
+----------------------------------------
+5. Example Queries
+
+Try:
+
+- "What is 45 * 23?"
+- "Add user John john@example.com"
+- "List users"
+- "Get weather in Pune"
+- "Save this query: hello world"
+
+----------------------------------------
+6. How It Works
+
+- Client connects to MCP servers using MultiServerMCPClient
+- Tools are fetched dynamically
+- Agent (ReAct) decides when to call tools
+- Results are returned as natural language responses
+
+----------------------------------------
+7. Stop the System
+
+Type:
+exit
+
+----------------------------------------
