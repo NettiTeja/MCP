@@ -55,14 +55,26 @@ This will:
   - user CRUD operations
 
 ----------------------------------------
-4. Run Client
+4. Run any one Client
 
 In a new terminal:
 
 cmd: python lang_mcp_client.py
 
 You will see:
-Ask a question:
+Ask a question: ask your question in terminal
+
+(or)
+(optional)
+cmd: python client_flask_api.py
+  flask server will run 
+  then you can hit endpoint "/ask" need to pass question and session_id as payload.(session_id is for tracking conversation history)
+  example:- http://127.0.0.1:5000/ask -post api call
+  with payload:
+    {
+        "session_id":"abcd",
+        "question":"get weather details of hyderabad"
+    }
 
 ----------------------------------------
 5. Example Queries

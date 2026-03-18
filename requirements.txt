@@ -6,3 +6,5 @@ langchain_mcp_adapters
 langchain_google_genai
 langchain_groq
 dotenv
+
+flask
